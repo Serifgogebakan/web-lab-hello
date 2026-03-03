@@ -9,7 +9,7 @@ function App() {
 
       {/* ===== HEADER & NAVİGASYON ===== */}
       <header>
-        <h1>Şerif Miraç Gögebakan — Kişisel Portfolyo</h1>
+        <h1 className="site-title">Şerif Miraç Gögebakan</h1>
         <nav aria-label="Ana navigasyon">
           <ul>
             <li><a href="#hakkimda">Hakkimda</a></li>
@@ -25,50 +25,72 @@ function App() {
 
         {/* --- HAKKIMDA BÖLÜMÜ --- */}
         <section id="hakkimda">
-          <h2>Hakkimda</h2>
-
-          {/* Profil fotoğrafı — fetchpriority=high: LCP adayı, erken yükle */}
-          <figure>
-            <img
-              src="/profil.jpg"
-              alt="Şerif Miraç Gögebakan logo"
-              width="200"
-              height="200"
-              fetchPriority="high"
-            />
-            <figcaption>SMG</figcaption>
-          </figure>
-
+          <div className="about-content">
+            {/* Profil fotoğrafı — fetchpriority=high: LCP adayı, erken yükle */}
+            <figure>
+              <img
+                src="/profil.jpg"
+                alt="Şerif Miraç Gögebakan logo"
+                width="200"
+                height="200"
+                fetchPriority="high"
+              />
+              <figcaption>SMG</figcaption>
+            </figure>
+            <div>
+              <h2>Hakkimda</h2>
+              <p>Modern web teknolojileri ile kullanıcı dostu arayüzler geliştiren bir yazılım geliştiriciyim.</p>
+              <ul className="skill-tags" role="list" aria-label="Beceri etiketleri">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Git</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         {/* --- PROJELERİM BÖLÜMÜ --- */}
         <section id="projeler">
           <h2>Projelerim</h2>
+          <div className="project-grid">
+            {/* Proje 1 */}
+            <article className="project-card">
+              <img
+                src="/proje1.png"
+                alt="Analitik dashboard web uygulaması"
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+              <h3>Analitik Dashboard</h3>
+              <p>React ve Node.js ile geliştirilmiş tam kapsamlı bir e-ticaret uygulaması.</p>
+              <ul className="skill-tags">
+                <li>React</li>
+                <li>Node.js</li>
+                <li>MongoDB</li>
+              </ul>
+            </article>
 
-          {/* Proje 1 — loading=lazy: görünüm alanı dışındaysa beklet */}
-          <figure>
-            <img
-              src="/proje1.png"
-              alt="Analitik dashboard web uygulaması — koyu tema, grafik ve yan menü içeren modern arayüz"
-              width="600"
-              height="400"
-              loading="lazy"
-            />
-            <figcaption>Proje 1: Analitik Dashboard</figcaption>
-          </figure>
-
-          {/* Proje 2 — loading=lazy: görünüm alanı dışındaysa beklet */}
-          <figure>
-            <img
-              src="/proje2.png"
-              alt="Görev yönetim mobil uygulaması — kart tabanlı arayüz ve ilerleme çubukları"
-              width="600"
-              height="400"
-              loading="lazy"
-            />
-            <figcaption>Proje 2: Görev Yönetim Uygulaması</figcaption>
-          </figure>
-
+            {/* Proje 2 */}
+            <article className="project-card">
+              <img
+                src="/proje2.png"
+                alt="Görev yönetim mobil uygulaması"
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+              <h3>Görev Yönetim Uygulaması</h3>
+              <p>Kişisel görev yönetim platformu. Modern arayüz ve ilerleme takibi.</p>
+              <ul className="skill-tags">
+                <li>TypeScript</li>
+                <li>React</li>
+              </ul>
+            </article>
+          </div>
         </section>
 
         {/* --- İLETİŞİM BÖLÜMÜ --- */}
