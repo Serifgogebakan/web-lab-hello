@@ -1,7 +1,13 @@
 function App() {
   return (
     <>
+      {/* Tailwind v4 Test Banner */}
+      <div className="bg-primary text-white p-2 text-center font-sans">
+        🚀 Tailwind CSS v4 & Özel Tema Aktif!
+      </div>
+
       {/* ====== SKIP LİNK: Klavye / ekran okuyucu kullanıcıları için ====== */}
+
       {/* Tab tuşuna basınca ilk odaklanan eleman — nav'ı atlayıp direkt içeriğe gider */}
       <a href="#main-content" className="skip-link">
         Ana içeriğe atla
