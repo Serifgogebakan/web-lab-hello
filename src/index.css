@@ -312,19 +312,7 @@ label {
   font-weight: 600;
 }
 
-input,
-textarea,
-select {
-  width: 100%;
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-family: inherit;
-  font-size: var(--text-base);
-  background-color: var(--color-input-bg);
-  color: inherit;
-  transition: border-color var(--transition-fast);
-}
+/* Kaldırıldı: Tailwind componentleriyle çakışıyordu */
 
 input:focus,
 textarea:focus,

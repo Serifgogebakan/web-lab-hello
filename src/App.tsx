@@ -34,10 +34,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
-
       {/* ===== ÜST NAVİGASYON (NAVBAR) ===== */}
       <nav className="sticky top-0 z-50 bg-[#0b1120] border-b border-gray-800 shadow-md">
-        {/* İçeriği ortalamak ve sağ/sol kısımları boş bırakmak için max-w-5xl kullanıldı */}
         <div className="max-w-5xl mx-auto px-4 md:px-8">
           <div className="flex h-20 items-center justify-between">
             
@@ -49,7 +47,7 @@ function App() {
             </div>
 
             {/* ORTA: Hakkımda / Projeler / İletişim */}
-            <div className="hidden md:flex flex-[2] justify-center space-x-8 items-center">
+            <div className="hidden md:flex flex-[2] justify-center gap-8 items-center">
               {currentPage === 'portfolio' ? (
                 <>
                   <a href="#hakkimda" className="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Hakkımda</a>
@@ -61,8 +59,8 @@ function App() {
               )}
             </div>
 
-            {/* SAĞ: Portfolyo, UI Kit ve Dark Mode */}
-            <div className="flex flex-1 items-center justify-end space-x-8">
+            {/* SAĞ: Portfolyo, UI Kit ve Tema Butonları */}
+            <div className="flex flex-1 items-center justify-end gap-3 md:gap-4">
               <button
                 onClick={() => setCurrentPage('portfolio')}
                 className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
@@ -84,9 +82,11 @@ function App() {
                 UI Kit
               </button>
               
+              {/* Ayırıcı ve Tema */}
+              <div className="w-px h-6 bg-gray-700 mx-1"></div>
               <button
                 onClick={toggleDarkMode}
-                className="text-xl md:text-2xl hover:scale-110 transition-transform focus:outline-none pl-2 border-l border-gray-700"
+                className="text-xl md:text-2xl hover:scale-110 transition-transform focus:outline-none"
                 aria-label="Tema değiştir"
               >
                 {darkMode ? '☀️' : '🌙'}
@@ -152,17 +152,23 @@ function PortfolioPage() {
       <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* --- HAKKIMDA --- */}
-        <section id="hakkimda" className="py-24">
-          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 md:p-12 flex flex-col items-center text-center">
-            <img
-              src="/profil.jpg"
-              alt="Şerif Miraç Gögebakan vesikalık fotoğrafı"
-              width={1024}
-              height={1024}
-              fetchPriority="high"
-              className="w-40 h-40 rounded-full object-cover border-4 border-blue-100 dark:border-gray-800 mb-6 shadow-md"
-            />
-            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
+        <section id="hakkimda" className="py-24 relative z-10">
+          <div className="relative group bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-black/20 border border-white/50 dark:border-gray-800/50 p-8 md:p-16 flex flex-col items-center text-center transition-all duration-500 hover:shadow-2xl">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 to-indigo-50/30 dark:from-blue-900/5 dark:to-indigo-900/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            
+            <div className="relative mb-8">
+              <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+              <img
+                src="/profil.jpg"
+                alt="Şerif Miraç Gögebakan vesikalık fotoğrafı"
+                width={1024}
+                height={1024}
+                fetchPriority="high"
+                className="relative w-40 h-40 rounded-full object-cover border-4 border-white dark:border-gray-800 shadow-xl"
+              />
+            </div>
+            
+            <h1 className="relative text-5xl md:text-6xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 dark:from-white dark:via-blue-300 dark:to-white bg-clip-text text-transparent pb-1">
               Şerif Miraç Gögebakan
             </h1>
             <p className="text-xl text-blue-600 dark:text-blue-400 font-semibold mb-6">
@@ -200,16 +206,14 @@ function PortfolioPage() {
           )}
 
           {/* FİLTRELER */}
-          <div className="flex flex-col md:flex-row gap-4 mb-12 items-center justify-between bg-white dark:bg-gray-900 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800">
-            <div className="w-full md:w-1/3">
-              <Input 
-                id="search"
-                placeholder="Proje ara..."
-                value={search}
-                onChange={e => setSearch(e.target.value)} 
-              />
-            </div>
-            <div className="flex gap-2 flex-wrap justify-center w-full md:w-auto">
+          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+            <Input 
+              id="search"
+              placeholder="Proje ara..."
+              value={search}
+              onChange={e => setSearch(e.target.value)} 
+            />
+            <div className="flex gap-2 flex-wrap">
               {categories.map(cat => (
                 <Button 
                   key={cat}
@@ -221,11 +225,11 @@ function PortfolioPage() {
                 </Button>
               ))}
             </div>
-            <div className="flex gap-2 w-full md:w-auto justify-end">
+            <div className="flex gap-2">
               <select 
                 value={sortField}
                 onChange={e => setSortField(e.target.value as SortField)}
-                className="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
+                className="border rounded-lg px-3 py-2 dark:bg-gray-800 dark:text-white border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="year">Yıl</option>
                 <option value="title">Başlık</option>
@@ -293,7 +297,7 @@ function PortfolioPage() {
           </div>
 
           <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-8 md:p-10">
-            <form action="#" method="POST" className="space-y-6">
+            <form action="#" method="POST" className="flex flex-col gap-6">
               <Input
                 id="name"
                 label="Ad Soyad"
